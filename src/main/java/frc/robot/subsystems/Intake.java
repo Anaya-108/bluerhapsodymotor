@@ -10,6 +10,7 @@ import com.revrobotics.ResetMode;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
@@ -27,8 +28,8 @@ public class Intake extends SubsystemBase {
   private SparkClosedLoopController intakePivotPID;
   /** Creates a new Intake. */
   public Intake() {
-    intakeRollerMotor = new SparkMax(9, MotorType.kBrushless);
-    intakePivotMotor = new SparkMax(10, MotorType.kBrushless);
+    intakeRollerMotor = new SparkMax(10, MotorType.kBrushless);
+    intakePivotMotor = new SparkMax(9, MotorType.kBrushless);
 
     absEncoder = intakePivotMotor.getAbsoluteEncoder();
     intakePivotPID = intakePivotMotor.getClosedLoopController();
@@ -44,14 +45,26 @@ public class Intake extends SubsystemBase {
     intakePivotConfig.closedLoop.positionWrappingEnabled(true);
     intakePivotConfig.closedLoop.positionWrappingInputRange(0, 360);
 
+  
     intakePivotConfig.absoluteEncoder.positionConversionFactor(360);
 
     intakePivotMotor.configure(intakePivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-    intakeRollerMotor.configure(intakeRollerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    intakeRollerMotor.configure(intakeRollerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters); 
   }
+
+  public void setIntakeRollerSpeed(int speed){
+    intakeRollerMotor.set(speed);
+  }
+
+  public void setIntakeSetpoint(double setPivotMotorPosition){
+    intakePivotPID.setSetpoint(setPivotMotorPosition, ControlType.kPosition);
+  }
+
+  
 
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
   }
+
 }
