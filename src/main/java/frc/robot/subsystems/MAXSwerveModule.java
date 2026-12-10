@@ -42,5 +42,9 @@ public class MAXSwerveModule {
     m_desiredState.angle = new Rotation2d(m_turningEncoder.getPosition());
     m_drivingEncoder.setPosition(0);
     }
+    public SwerveModuleState getState() {
+     return new SwerveModuleState(m_drivingEncoder.getVelocity(),
+     new Rotation2d(m_turningEncoder.getPosition() - m_chassisAngularOffset));
+    }
 }
 
